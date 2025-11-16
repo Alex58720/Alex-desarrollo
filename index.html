@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Gastos</title>
+    <style>
+        /* Estilos modernos con enfoque en cajas y diseño limpio */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #000000 0%, #111111 100%);
+            color: #00ff00;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Contenedor principal para centrar el contenido */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.3);
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        /* Títulos con estilo moderno */
+        h1 {
+            text-align: center;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        h2 {
+            color: #00ff00;
+            border-bottom: 2px solid #00ff00;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Cajas para secciones */
+        .box {
+            background: rgba(0, 64, 0, 0.8);
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.2);
+        }
+
+        /* Estilos para formularios */
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Estilos para inputs y botones modernos */
+        input, button {
+            padding: 12px;
+            background: #333333;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, button:hover {
+            background: #00ff00;
+            color: #000000;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Estilos para listas */
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        /* Elementos de lista como cajas */
+        li {
+            background: rgba(0, 100, 0, 0.9);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 255, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        li strong {
+            color: #ffffff;
+        }
+
+        /* Estilos para párrafos */
+        p {
+            color: #00ff00;
+            font-size: 18px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Título principal de la aplicación -->
+        <h1>Gestor de Gastos</h1>
+
+        <!-- Sección para gestionar el presupuesto -->
+        <div class="box">
+            <h2>Presupuesto</h2>
+            <label for="presupuesto">Establecer Presupuesto:</label>
+            <input type="number" id="presupuesto" step="0.01" placeholder="0.00">
+            <button onclick="updatePresupuesto()">Actualizar Presupuesto</button>
+            <p>Presupuesto actual: <span id="presupuesto-amount">0.00</span> €</p>
+        </div>
+
+        <!-- Formulario para añadir un nuevo gasto -->
+        <div class="box">
+            <h2>Añadir Gasto</h2>
+            <form onsubmit="addExpense(); return false;">
+                <input type="text" id="description" placeholder="Descripción" required>
+                <input type="number" id="amount" placeholder="Monto" step="0.01" required>
+                <input type="date" id="date" required>
+                <input type="text" id="tags" placeholder="Etiquetas (separadas por coma)">
+                <button type="submit">Añadir Gasto</button>
+            </form>
+        </div>
+
+        <!-- Botones para guardar y cargar gastos -->
+        <div class="box">
+            <h2>Gestión de Datos</h2>
+            <button onclick="saveExpenses()">Guardar Gastos</button>
+            <button onclick="loadExpenses()">Cargar Gastos</button>
+        </div>
+
+        <!-- Lista de gastos -->
+        <div class="box">
+            <h2>Lista de Gastos</h2>
+            <ul id="expense-list"></ul>
+        </div>
+
+        <!-- Totales -->
+        <div class="box">
+            <h2>Totales</h2>
+            <p>Total Gastos: <span id="total-amount">0.00</span> €</p>
+            <p>Balance: <span id="balance-amount">0.00</span> €</p>
+        </div>
+    </div>
+
+    <!-- Script para cargar la lógica de la aplicación -->
+    <script type="module" src="../app.js"></script>
+</body>
+</html>
